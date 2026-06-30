@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_121fdfaaf14b863b25832ffc5d7e4d30 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_121fdfaaf14b863b25832ffc5d7e4d30" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_121fdfaaf14b863b25832ffc5d7e4d30 = L.map(
+                "map_121fdfaaf14b863b25832ffc5d7e4d30",
+                {
+                    center: [-33.44619660113511, -70.72339504909908],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 13,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_5f6fd3a820f30b9639d0141799de0b06 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 20, "maxZoom": 20, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abcd", "tms": false}
+            );
+        
+    
+            tile_layer_5f6fd3a820f30b9639d0141799de0b06.addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+    var color_map_fbb1323b08f8153eac49888f9176e7dd = {};
+
+    
+    color_map_fbb1323b08f8153eac49888f9176e7dd.color = d3.scale.threshold()
+              .domain([144.0, 144.45090180360722, 144.90180360721442, 145.35270541082164, 145.80360721442887, 146.25450901803606, 146.70541082164328, 147.1563126252505, 147.6072144288577, 148.05811623246493, 148.50901803607215, 148.95991983967937, 149.41082164328657, 149.8617234468938, 150.31262525050101, 150.7635270541082, 151.21442885771543, 151.66533066132266, 152.11623246492985, 152.56713426853707, 153.0180360721443, 153.4689378757515, 153.91983967935872, 154.37074148296594, 154.82164328657313, 155.27254509018036, 155.72344689378758, 156.17434869739478, 156.625250501002, 157.07615230460922, 157.52705410821642, 157.97795591182364, 158.42885771543087, 158.8797595190381, 159.33066132264528, 159.7815631262525, 160.23246492985973, 160.68336673346693, 161.13426853707415, 161.58517034068137, 162.03607214428857, 162.4869739478958, 162.93787575150301, 163.3887775551102, 163.83967935871743, 164.29058116232466, 164.74148296593185, 165.19238476953907, 165.6432865731463, 166.0941883767535, 166.54509018036072, 166.99599198396794, 167.44689378757516, 167.89779559118236, 168.34869739478958, 168.7995991983968, 169.250501002004, 169.70140280561122, 170.15230460921845, 170.60320641282564, 171.05410821643287, 171.5050100200401, 171.95591182364728, 172.4068136272545, 172.85771543086173, 173.30861723446893, 173.75951903807615, 174.21042084168337, 174.66132264529057, 175.1122244488978, 175.56312625250501, 176.01402805611224, 176.46492985971943, 176.91583166332666, 177.36673346693385, 177.81763527054107, 178.2685370741483, 178.71943887775552, 179.17034068136272, 179.62124248496994, 180.07214428857716, 180.52304609218436, 180.97394789579158, 181.4248496993988, 181.87575150300603, 182.32665330661322, 182.77755511022045, 183.22845691382764, 183.67935871743487, 184.1302605210421, 184.5811623246493, 185.0320641282565, 185.48296593186373, 185.93386773547093, 186.38476953907815, 186.83567134268537, 187.2865731462926, 187.7374749498998, 188.18837675350701, 188.63927855711424, 189.09018036072143, 189.54108216432866, 189.99198396793588, 190.4428857715431, 190.8937875751503, 191.34468937875752, 191.79559118236472, 192.24649298597194, 192.69739478957916, 193.1482965931864, 193.59919839679358, 194.0501002004008, 194.501002004008, 194.95190380761522, 195.40280561122245, 195.85370741482967, 196.30460921843687, 196.7555110220441, 197.2064128256513, 197.6573146292585, 198.10821643286573, 198.55911823647295, 199.01002004008015, 199.46092184368737, 199.9118236472946, 200.3627254509018, 200.81362725450902, 201.26452905811624, 201.71543086172346, 202.16633266533066, 202.61723446893788, 203.06813627254508, 203.5190380761523, 203.96993987975952, 204.42084168336675, 204.87174348697394, 205.32264529058116, 205.77354709418836, 206.22444889779558, 206.6753507014028, 207.12625250501003, 207.57715430861722, 208.02805611222445, 208.47895791583164, 208.92985971943887, 209.3807615230461, 209.8316633266533, 210.28256513026054, 210.73346693386773, 211.18436873747495, 211.63527054108215, 212.08617234468937, 212.5370741482966, 212.98797595190382, 213.43887775551102, 213.88977955911824, 214.34068136272543, 214.79158316633266, 215.24248496993988, 215.6933867735471, 216.14428857715433, 216.59519038076152, 217.04609218436872, 217.49699398797594, 217.94789579158316, 218.3987975951904, 218.8496993987976, 219.3006012024048, 219.75150300601203, 220.20240480961922, 220.65330661322645, 221.10420841683367, 221.5551102204409, 222.0060120240481, 222.4569138276553, 222.9078156312625, 223.35871743486973, 223.80961923847696, 224.26052104208418, 224.7114228456914, 225.1623246492986, 225.6132264529058, 226.06412825651302, 226.51503006012024, 226.96593186372746, 227.41683366733469, 227.86773547094188, 228.3186372745491, 228.7695390781563, 229.22044088176352, 229.67134268537075, 230.12224448897797, 230.57314629258516, 231.0240480961924, 231.47494989979958, 231.9258517034068, 232.37675350701403, 232.82765531062125, 233.27855711422848, 233.72945891783567, 234.18036072144287, 234.6312625250501, 235.0821643286573, 235.53306613226454, 235.98396793587176, 236.43486973947896, 236.88577154308618, 237.33667334669337, 237.7875751503006, 238.23847695390782, 238.68937875751504, 239.14028056112224, 239.59118236472946, 240.04208416833666, 240.49298597194388, 240.9438877755511, 241.39478957915833, 241.84569138276555, 242.29659318637275, 242.74749498997994, 243.19839679358716, 243.6492985971944, 244.1002004008016, 244.55110220440883, 245.00200400801603, 245.45290581162325, 245.90380761523045, 246.35470941883767, 246.8056112224449, 247.25651302605212, 247.7074148296593, 248.15831663326654, 248.60921843687373, 249.06012024048096, 249.51102204408818, 249.9619238476954, 250.41282565130263, 250.86372745490982, 251.31462925851702, 251.76553106212424, 252.21643286573146, 252.6673346693387, 253.1182364729459, 253.5691382765531, 254.0200400801603, 254.47094188376752, 254.92184368737475, 255.37274549098197, 255.8236472945892, 256.2745490981964, 256.7254509018036, 257.1763527054108, 257.62725450901803, 258.07815631262525, 258.5290581162325, 258.9799599198397, 259.4308617234469, 259.8817635270541, 260.3326653306613, 260.78356713426854, 261.23446893787576, 261.685370741483, 262.13627254509015, 262.5871743486974, 263.0380761523046, 263.4889779559118, 263.93987975951904, 264.39078156312627, 264.8416833667335, 265.29258517034066, 265.7434869739479, 266.1943887775551, 266.6452905811623, 267.09619238476955, 267.5470941883767, 267.997995991984, 268.44889779559117, 268.8997995991984, 269.3507014028056, 269.80160320641284, 270.25250501002006, 270.7034068136272, 271.15430861723445, 271.6052104208417, 272.0561122244489, 272.5070140280561, 272.9579158316633, 273.40881763527057, 273.85971943887773, 274.31062124248496, 274.7615230460922, 275.2124248496994, 275.6633266533066, 276.1142284569138, 276.5651302605211, 277.01603206412824, 277.46693386773546, 277.9178356713427, 278.3687374749499, 278.81963927855713, 279.2705410821643, 279.7214428857716, 280.17234468937875, 280.62324649298597, 281.0741482965932, 281.52505010020036, 281.97595190380764, 282.4268537074148, 282.87775551102203, 283.32865731462925, 283.7795591182365, 284.2304609218437, 284.68136272545087, 285.13226452905815, 285.5831663326653, 286.03406813627254, 286.48496993987976, 286.935871743487, 287.3867735470942, 287.8376753507014, 288.28857715430865, 288.7394789579158, 289.19038076152304, 289.64128256513027, 290.09218436873743, 290.5430861723447, 290.9939879759519, 291.4448897795591, 291.89579158316633, 292.34669338677355, 292.7975951903808, 293.24849699398794, 293.6993987975952, 294.1503006012024, 294.6012024048096, 295.05210420841684, 295.50300601202406, 295.9539078156313, 296.40480961923845, 296.85571142284573, 297.3066132264529, 297.7575150300601, 298.20841683366734, 298.6593186372745, 299.1102204408818, 299.56112224448896, 300.0120240480962, 300.4629258517034, 300.9138276553106, 301.36472945891785, 301.815631262525, 302.2665330661323, 302.71743486973946, 303.1683366733467, 303.6192384769539, 304.07014028056113, 304.52104208416836, 304.9719438877755, 305.4228456913828, 305.87374749498997, 306.3246492985972, 306.7755511022044, 307.2264529058116, 307.67735470941886, 308.12825651302603, 308.57915831663325, 309.0300601202405, 309.4809619238477, 309.9318637274549, 310.3827655310621, 310.83366733466937, 311.28456913827654, 311.73547094188376, 312.186372745491, 312.6372745490982, 313.08817635270543, 313.5390781563126, 313.9899799599199, 314.44088176352705, 314.89178356713427, 315.3426853707415, 315.79358717434866, 316.24448897795594, 316.6953907815631, 317.14629258517033, 317.59719438877755, 318.0480961923848, 318.498997995992, 318.94989979959917, 319.40080160320645, 319.8517034068136, 320.30260521042084, 320.75350701402806, 321.2044088176353, 321.6553106212425, 322.1062124248497, 322.55711422845695, 323.0080160320641, 323.45891783567134, 323.90981963927857, 324.36072144288573, 324.811623246493, 325.2625250501002, 325.7134268537074, 326.1643286573146, 326.61523046092185, 327.0661322645291, 327.51703406813624, 327.9679358717435, 328.4188376753507, 328.8697394789579, 329.32064128256513, 329.77154308617236, 330.2224448897796, 330.67334669338675, 331.124248496994, 331.5751503006012, 332.0260521042084, 332.47695390781564, 332.9278557114228, 333.3787575150301, 333.82965931863725, 334.2805611222445, 334.7314629258517, 335.1823647294589, 335.63326653306615, 336.0841683366733, 336.5350701402806, 336.98597194388776, 337.436873747495, 337.8877755511022, 338.33867735470943, 338.78957915831666, 339.2404809619238, 339.6913827655311, 340.14228456913827, 340.5931863727455, 341.0440881763527, 341.4949899799599, 341.94589178356716, 342.39679358717433, 342.84769539078155, 343.2985971943888, 343.749498997996, 344.2004008016032, 344.6513026052104, 345.10220440881767, 345.55310621242484, 346.00400801603206, 346.4549098196393, 346.9058116232465, 347.35671342685373, 347.8076152304609, 348.2585170340682, 348.70941883767534, 349.16032064128257, 349.6112224448898, 350.06212424849696, 350.51302605210424, 350.9639278557114, 351.4148296593186, 351.86573146292585, 352.3166332665331, 352.7675350701403, 353.21843687374746, 353.66933867735474, 354.1202404809619, 354.57114228456913, 355.02204408817636, 355.4729458917835, 355.9238476953908, 356.37474949899797, 356.82565130260525, 357.2765531062124, 357.72745490981964, 358.17835671342687, 358.62925851703403, 359.0801603206413, 359.5310621242485, 359.9819639278557, 360.4328657314629, 360.88376753507015, 361.3346693386774, 361.78557114228454, 362.2364729458918, 362.687374749499, 363.1382765531062, 363.58917835671343, 364.0400801603206, 364.4909819639279, 364.94188376753505, 365.3927855711423, 365.8436873747495, 366.2945891783567, 366.74549098196394, 367.1963927855711, 367.6472945891784, 368.09819639278555, 368.5490981963928, 369.0])
+              .range(['#fde0ddff', '#fde0ddff', '#fde0ddff', '#fddfddff', '#fddfdcff', '#fddedcff', '#fddedcff', '#fddedcff', '#fddddbff', '#fddddbff', '#fddcdbff', '#fddcdbff', '#fddcdaff', '#fddbdaff', '#fddbdaff', '#fddadaff', '#fddadaff', '#fddad9ff', '#fdd9d9ff', '#fdd9d9ff', '#fdd9d9ff', '#fdd8d8ff', '#fdd8d8ff', '#fdd7d8ff', '#fdd7d8ff', '#fdd7d7ff', '#fdd6d7ff', '#fdd6d7ff', '#fdd5d7ff', '#fdd5d6ff', '#fdd5d6ff', '#fdd4d6ff', '#fdd4d6ff', '#fdd3d5ff', '#fdd3d5ff', '#fdd3d5ff', '#fdd2d5ff', '#fdd2d4ff', '#fdd1d4ff', '#fdd1d4ff', '#fdd1d4ff', '#fdd0d3ff', '#fdd0d3ff', '#fdd0d3ff', '#fdcfd3ff', '#fdcfd3ff', '#fdced2ff', '#fdced2ff', '#fdced2ff', '#fdcdd2ff', '#fdcdd1ff', '#fdccd1ff', '#fdccd1ff', '#fdccd1ff', '#fdcbd0ff', '#fccbd0ff', '#fccad0ff', '#fccad0ff', '#fccacfff', '#fcc9cfff', '#fcc9cfff', '#fcc8cfff', '#fcc8ceff', '#fcc8ceff', '#fcc7ceff', '#fcc7ceff', '#fcc6cdff', '#fcc6cdff', '#fcc6cdff', '#fcc5cdff', '#fcc5ccff', '#fcc5ccff', '#fcc4ccff', '#fcc4ccff', '#fcc3ccff', '#fcc3cbff', '#fcc3cbff', '#fcc2cbff', '#fcc2cbff', '#fcc1caff', '#fcc1caff', '#fcc1caff', '#fcc0caff', '#fcc0c9ff', '#fcbfc9ff', '#fcbfc9ff', '#fcbfc9ff', '#fcbec8ff', '#fcbec8ff', '#fcbdc8ff', '#fcbdc8ff', '#fcbdc7ff', '#fcbcc7ff', '#fcbcc7ff', '#fcbcc7ff', '#fcbbc6ff', '#fcbbc6ff', '#fcbac6ff', '#fcbac6ff', '#fcbac5ff', '#fcb9c5ff', '#fcb9c5ff', '#fcb8c5ff', '#fcb8c4ff', '#fcb8c4ff', '#fcb7c4ff', '#fcb7c4ff', '#fcb6c4ff', '#fcb6c3ff', '#fcb6c3ff', '#fcb5c3ff', '#fbb5c3ff', '#fbb4c2ff', '#fbb4c2ff', '#fbb4c2ff', '#fbb3c2ff', '#fbb3c1ff', '#fbb2c1ff', '#fbb2c1ff', '#fbb2c1ff', '#fbb1c0ff', '#fbb1c0ff', '#fbb1c0ff', '#fbb0c0ff', '#fbb0bfff', '#fbafbfff', '#fbafbfff', '#fbafbfff', '#fbaebeff', '#fbaebeff', '#fbadbeff', '#fbadbeff', '#fbadbdff', '#fbacbdff', '#fbacbdff', '#fbabbdff', '#fbabbdff', '#fbabbcff', '#fbaabcff', '#fbaabcff', '#fba9bcff', '#fba9bbff', '#fba9bbff', '#fba8bbff', '#fba8bbff', '#fba7baff', '#fba7baff', '#fba7baff', '#fba6baff', '#fba6b9ff', '#fba6b9ff', '#fba5b9ff', '#fba5b9ff', '#fba4b8ff', '#fba4b8ff', '#fba4b8ff', '#fba3b8ff', '#fba3b7ff', '#fba2b7ff', '#fba2b7ff', '#fba2b7ff', '#fba1b6ff', '#fba1b6ff', '#fba0b6ff', '#fba0b6ff', '#fba0b6ff', '#fa9fb5ff', '#fa9fb5ff', '#fa9eb5ff', '#fa9db5ff', '#f99cb4ff', '#f99bb4ff', '#f99bb4ff', '#f89ab3ff', '#f899b3ff', '#f898b3ff', '#f797b3ff', '#f797b2ff', '#f796b2ff', '#f695b2ff', '#f694b2ff', '#f693b1ff', '#f593b1ff', '#f592b1ff', '#f591b1ff', '#f590b0ff', '#f48fb0ff', '#f48fb0ff', '#f48eb0ff', '#f38dafff', '#f38cafff', '#f38bafff', '#f28bafff', '#f28aaeff', '#f289aeff', '#f188aeff', '#f187aeff', '#f187adff', '#f086adff', '#f085adff', '#f084acff', '#ef84acff', '#ef83acff', '#ef82acff', '#ee81abff', '#ee80abff', '#ee80abff', '#ed7fabff', '#ed7eaaff', '#ed7daaff', '#ed7caaff', '#ec7caaff', '#ec7ba9ff', '#ec7aa9ff', '#eb79a9ff', '#eb78a9ff', '#eb78a8ff', '#ea77a8ff', '#ea76a8ff', '#ea75a8ff', '#e974a7ff', '#e974a7ff', '#e973a7ff', '#e872a7ff', '#e871a6ff', '#e870a6ff', '#e770a6ff', '#e76fa5ff', '#e76ea5ff', '#e66da5ff', '#e66ca5ff', '#e66ca4ff', '#e56ba4ff', '#e56aa4ff', '#e569a4ff', '#e568a3ff', '#e468a3ff', '#e467a3ff', '#e466a3ff', '#e365a2ff', '#e364a2ff', '#e364a2ff', '#e263a2ff', '#e262a1ff', '#e261a1ff', '#e160a1ff', '#e160a1ff', '#e15fa0ff', '#e05ea0ff', '#e05da0ff', '#e05c9fff', '#df5c9fff', '#df5b9fff', '#df5a9fff', '#de599eff', '#de589eff', '#de589eff', '#dd579eff', '#dd569dff', '#dd559dff', '#dd549dff', '#dc549dff', '#dc539cff', '#dc529cff', '#db519cff', '#db519cff', '#db509bff', '#da4f9bff', '#da4e9bff', '#da4d9bff', '#d94d9aff', '#d94c9aff', '#d94b9aff', '#d84a9aff', '#d84999ff', '#d84999ff', '#d74899ff', '#d74798ff', '#d74698ff', '#d64598ff', '#d64598ff', '#d64497ff', '#d54397ff', '#d54297ff', '#d54197ff', '#d54196ff', '#d44096ff', '#d43f96ff', '#d43e96ff', '#d33d95ff', '#d33d95ff', '#d33c95ff', '#d23b95ff', '#d23a94ff', '#d23994ff', '#d13994ff', '#d13894ff', '#d13793ff', '#d03693ff', '#d03593ff', '#d03593ff', '#cf3492ff', '#cf3392ff', '#cf3292ff', '#ce3191ff', '#ce3191ff', '#ce3091ff', '#cd2f91ff', '#cd2e90ff', '#cd2d90ff', '#cd2d90ff', '#cc2c90ff', '#cc2b8fff', '#cc2a8fff', '#cb298fff', '#cb298fff', '#cb288eff', '#ca278eff', '#ca268eff', '#ca258eff', '#c9258dff', '#c9248dff', '#c9238dff', '#c8228dff', '#c8228cff', '#c8218cff', '#c7208cff', '#c71f8cff', '#c71e8bff', '#c61e8bff', '#c61d8bff', '#c61c8aff', '#c51b8aff', '#c51b8aff', '#c51a8aff', '#c41a8aff', '#c41a8aff', '#c31a8aff', '#c31a89ff', '#c21a89ff', '#c21989ff', '#c21989ff', '#c11989ff', '#c11989ff', '#c01989ff', '#c01989ff', '#bf1989ff', '#bf1888ff', '#be1888ff', '#be1888ff', '#bd1888ff', '#bd1888ff', '#bd1888ff', '#bc1788ff', '#bc1788ff', '#bb1787ff', '#bb1787ff', '#ba1787ff', '#ba1787ff', '#b91687ff', '#b91687ff', '#b81687ff', '#b81687ff', '#b81687ff', '#b71686ff', '#b71686ff', '#b61586ff', '#b61586ff', '#b51586ff', '#b51586ff', '#b41586ff', '#b41586ff', '#b31486ff', '#b31485ff', '#b31485ff', '#b21485ff', '#b21485ff', '#b11485ff', '#b11385ff', '#b01385ff', '#b01385ff', '#af1384ff', '#af1384ff', '#ae1384ff', '#ae1384ff', '#ae1284ff', '#ad1284ff', '#ad1284ff', '#ac1284ff', '#ac1284ff', '#ab1283ff', '#ab1183ff', '#aa1183ff', '#aa1183ff', '#aa1183ff', '#a91183ff', '#a91183ff', '#a81183ff', '#a81083ff', '#a71082ff', '#a71082ff', '#a61082ff', '#a61082ff', '#a51082ff', '#a50f82ff', '#a50f82ff', '#a40f82ff', '#a40f82ff', '#a30f81ff', '#a30f81ff', '#a20e81ff', '#a20e81ff', '#a10e81ff', '#a10e81ff', '#a00e81ff', '#a00e81ff', '#a00e80ff', '#9f0d80ff', '#9f0d80ff', '#9e0d80ff', '#9e0d80ff', '#9d0d80ff', '#9d0d80ff', '#9c0c80ff', '#9c0c80ff', '#9b0c7fff', '#9b0c7fff', '#9b0c7fff', '#9a0c7fff', '#9a0b7fff', '#990b7fff', '#990b7fff', '#980b7fff', '#980b7fff', '#970b7eff', '#970b7eff', '#960a7eff', '#960a7eff', '#960a7eff', '#950a7eff', '#950a7eff', '#940a7eff', '#94097eff', '#93097dff', '#93097dff', '#92097dff', '#92097dff', '#92097dff', '#91097dff', '#91087dff', '#90087dff', '#90087cff', '#8f087cff', '#8f087cff', '#8e087cff', '#8e077cff', '#8d077cff', '#8d077cff', '#8d077cff', '#8c077cff', '#8c077bff', '#8b067bff', '#8b067bff', '#8a067bff', '#8a067bff', '#89067bff', '#89067bff', '#88067bff', '#88057bff', '#88057aff', '#87057aff', '#87057aff', '#86057aff', '#86057aff', '#85047aff', '#85047aff', '#84047aff', '#840479ff', '#830479ff', '#830479ff', '#830379ff', '#820379ff', '#820379ff', '#810379ff', '#810379ff', '#800379ff', '#800378ff', '#7f0278ff', '#7f0278ff', '#7f0278ff', '#7e0278ff', '#7e0278ff', '#7d0278ff', '#7d0178ff', '#7c0178ff', '#7c0177ff', '#7b0177ff', '#7b0177ff', '#7a0177ff', '#7a0177ff']);
+    
+
+    color_map_fbb1323b08f8153eac49888f9176e7dd.x = d3.scale.linear()
+              .domain([144.0, 369.0])
+              .range([0, 450 - 50]);
+
+    color_map_fbb1323b08f8153eac49888f9176e7dd.legend = L.control({position: 'topright'});
+    color_map_fbb1323b08f8153eac49888f9176e7dd.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_fbb1323b08f8153eac49888f9176e7dd.legend.addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+
+    color_map_fbb1323b08f8153eac49888f9176e7dd.xAxis = d3.svg.axis()
+        .scale(color_map_fbb1323b08f8153eac49888f9176e7dd.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([144.0, 219.0, 294.0, 369.0]);
+
+    color_map_fbb1323b08f8153eac49888f9176e7dd.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_fbb1323b08f8153eac49888f9176e7dd.g = color_map_fbb1323b08f8153eac49888f9176e7dd.svg.append("g")
+        .attr("class", "key")
+        .attr("transform", "translate(25,16)");
+
+    color_map_fbb1323b08f8153eac49888f9176e7dd.g.selectAll("rect")
+        .data(color_map_fbb1323b08f8153eac49888f9176e7dd.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_fbb1323b08f8153eac49888f9176e7dd.x(color_map_fbb1323b08f8153eac49888f9176e7dd.color.domain()[i - 1]) : color_map_fbb1323b08f8153eac49888f9176e7dd.x.range()[0],
+            x1: i < color_map_fbb1323b08f8153eac49888f9176e7dd.color.domain().length ? color_map_fbb1323b08f8153eac49888f9176e7dd.x(color_map_fbb1323b08f8153eac49888f9176e7dd.color.domain()[i]) : color_map_fbb1323b08f8153eac49888f9176e7dd.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_fbb1323b08f8153eac49888f9176e7dd.g.call(color_map_fbb1323b08f8153eac49888f9176e7dd.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .text("Votaci\u00f3n por local");
+    
+            var circle_marker_6802c5772266279d3cb37eb4804a5c89 = L.circleMarker(
+                [-33.44333107650407, -70.72839758849787],
+                {"bubblingMouseEvents": true, "color": "#800378ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#800378ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_920315e41acdbc6df10dc25645834f5f = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_a89c2edc5cb915327860753e5e1b3b58 = $(`<div id="html_a89c2edc5cb915327860753e5e1b3b58" style="width: 100.0%; height: 100.0%;">         <b>Anexo Instituto Pedro Prado</b><br>         Votos: 363         </div>`)[0];
+                popup_920315e41acdbc6df10dc25645834f5f.setContent(html_a89c2edc5cb915327860753e5e1b3b58);
+            
+        
+
+        circle_marker_6802c5772266279d3cb37eb4804a5c89.bindPopup(popup_920315e41acdbc6df10dc25645834f5f)
+        ;
+
+        
+    
+    
+            var marker_216a56a677c1faecde04f086bf635b98 = L.marker(
+                [-33.44333107650407, -70.72839758849787],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_7c67fc36d7b17b188913ade924d1ef36 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                363\n            \u003c/div\u003e\n            "});
+            marker_216a56a677c1faecde04f086bf635b98.setIcon(div_icon_7c67fc36d7b17b188913ade924d1ef36);
+        
+    
+            var marker_52f78b2bda1fede3febf60c43454338e = L.marker(
+                [-33.44288107650407, -70.72839758849787],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_8aa5852fa920a7c50485ad31c63cdcb9 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Anexo Instituto Pedro Prado\n            \u003c/div\u003e\n            "});
+            marker_52f78b2bda1fede3febf60c43454338e.setIcon(div_icon_8aa5852fa920a7c50485ad31c63cdcb9);
+        
+    
+            var circle_marker_290ca5a3f87a20bef6900d1649917d7b = L.circleMarker(
+                [-33.439490216120056, -70.71004276166613],
+                {"bubblingMouseEvents": true, "color": "#fccacfff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fccacfff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_fa3e88c7c6c6cff80237b5a395752abf = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_b8c63fa4b08e2f622271d5b739d99437 = $(`<div id="html_b8c63fa4b08e2f622271d5b739d99437" style="width: 100.0%; height: 100.0%;">         <b>Colegio Mustafa Kemal Ataturk</b><br>         Votos: 170         </div>`)[0];
+                popup_fa3e88c7c6c6cff80237b5a395752abf.setContent(html_b8c63fa4b08e2f622271d5b739d99437);
+            
+        
+
+        circle_marker_290ca5a3f87a20bef6900d1649917d7b.bindPopup(popup_fa3e88c7c6c6cff80237b5a395752abf)
+        ;
+
+        
+    
+    
+            var marker_762b2c9130afb60c3b0bbc4fe0dd43b0 = L.marker(
+                [-33.439490216120056, -70.71004276166613],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_2b5a66306174fbce24281830a5725692 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                170\n            \u003c/div\u003e\n            "});
+            marker_762b2c9130afb60c3b0bbc4fe0dd43b0.setIcon(div_icon_2b5a66306174fbce24281830a5725692);
+        
+    
+            var marker_4a2582e5fad3d1b68f8d7c24e0af1325 = L.marker(
+                [-33.439040216120056, -70.71004276166613],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_10672d917cbcfb3cefe42a272847d3ee = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Colegio Mustafa Kemal Ataturk\n            \u003c/div\u003e\n            "});
+            marker_4a2582e5fad3d1b68f8d7c24e0af1325.setIcon(div_icon_10672d917cbcfb3cefe42a272847d3ee);
+        
+    
+            var circle_marker_52dad2b33fdec8e5ea7faf0f5a011905 = L.circleMarker(
+                [-33.44332212402705, -70.72846196166589],
+                {"bubblingMouseEvents": true, "color": "#ec7caaff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ec7caaff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_42974e50020d46e4de9f72ea24f43f35 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_8e7774144aeac96c28b94bac9b4f7dad = $(`<div id="html_8e7774144aeac96c28b94bac9b4f7dad" style="width: 100.0%; height: 100.0%;">         <b>Complejo Educacional Pedro Prado</b><br>         Votos: 239         </div>`)[0];
+                popup_42974e50020d46e4de9f72ea24f43f35.setContent(html_8e7774144aeac96c28b94bac9b4f7dad);
+            
+        
+
+        circle_marker_52dad2b33fdec8e5ea7faf0f5a011905.bindPopup(popup_42974e50020d46e4de9f72ea24f43f35)
+        ;
+
+        
+    
+    
+            var marker_eccac0afbfbb58686c963f1ad6080868 = L.marker(
+                [-33.44332212402705, -70.72846196166589],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_56ace676284006df9069d093edb8d918 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                239\n            \u003c/div\u003e\n            "});
+            marker_eccac0afbfbb58686c963f1ad6080868.setIcon(div_icon_56ace676284006df9069d093edb8d918);
+        
+    
+            var marker_9005579c15df91ac8575afd48d4031e7 = L.marker(
+                [-33.44287212402705, -70.72846196166589],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_6e761094d1ccd7cb803194ae80a33c12 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Complejo Educacional Pedro Prado\n            \u003c/div\u003e\n            "});
+            marker_9005579c15df91ac8575afd48d4031e7.setIcon(div_icon_6e761094d1ccd7cb803194ae80a33c12);
+        
+    
+            var circle_marker_ddec2a387bcdce865b08c1183a764546 = L.circleMarker(
+                [-33.448357290240395, -70.71951211748924],
+                {"bubblingMouseEvents": true, "color": "#fde0ddff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fde0ddff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_b09d9a536e3f040cdfe675869624f990 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_3a3ae9052f0148ff0f0d0f7c9fc53675 = $(`<div id="html_3a3ae9052f0148ff0f0d0f7c9fc53675" style="width: 100.0%; height: 100.0%;">         <b>Escuela Babilonia</b><br>         Votos: 144         </div>`)[0];
+                popup_b09d9a536e3f040cdfe675869624f990.setContent(html_3a3ae9052f0148ff0f0d0f7c9fc53675);
+            
+        
+
+        circle_marker_ddec2a387bcdce865b08c1183a764546.bindPopup(popup_b09d9a536e3f040cdfe675869624f990)
+        ;
+
+        
+    
+    
+            var marker_0f402dd0e1e57d88c0f0ac33f9979572 = L.marker(
+                [-33.448357290240395, -70.71951211748924],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_0185c6e0d3e1ea6e565b5e7f4b9c2525 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                144\n            \u003c/div\u003e\n            "});
+            marker_0f402dd0e1e57d88c0f0ac33f9979572.setIcon(div_icon_0185c6e0d3e1ea6e565b5e7f4b9c2525);
+        
+    
+            var marker_ef3b44839ff81799105d58204b59a495 = L.marker(
+                [-33.447907290240394, -70.71951211748924],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_4c089d1f4aed732d3fc512a43e0ad4a3 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Babilonia\n            \u003c/div\u003e\n            "});
+            marker_ef3b44839ff81799105d58204b59a495.setIcon(div_icon_4c089d1f4aed732d3fc512a43e0ad4a3);
+        
+    
+            var circle_marker_4bcd0f771502aa77a8ec3541870ac203 = L.circleMarker(
+                [-33.450905881308, -70.71801931933632],
+                {"bubblingMouseEvents": true, "color": "#fba7baff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fba7baff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_8e86b8b29f6f4004c207955c0cd77104 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_0af87a4b7a86501b04e4912ce626c261 = $(`<div id="html_0af87a4b7a86501b04e4912ce626c261" style="width: 100.0%; height: 100.0%;">         <b>Escuela Golda Meir</b><br>         Votos: 210         </div>`)[0];
+                popup_8e86b8b29f6f4004c207955c0cd77104.setContent(html_0af87a4b7a86501b04e4912ce626c261);
+            
+        
+
+        circle_marker_4bcd0f771502aa77a8ec3541870ac203.bindPopup(popup_8e86b8b29f6f4004c207955c0cd77104)
+        ;
+
+        
+    
+    
+            var marker_dc37b1c74e2e63650d05d12eb4450fda = L.marker(
+                [-33.450905881308, -70.71801931933632],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_7b8051bed0797732a5682886c869d6c0 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                210\n            \u003c/div\u003e\n            "});
+            marker_dc37b1c74e2e63650d05d12eb4450fda.setIcon(div_icon_7b8051bed0797732a5682886c869d6c0);
+        
+    
+            var marker_f251a6b13bca358e4e7d1f67e49850ce = L.marker(
+                [-33.450455881308, -70.71801931933632],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_87382297cd078ea90642bbf7ba94294c = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Golda Meir\n            \u003c/div\u003e\n            "});
+            marker_f251a6b13bca358e4e7d1f67e49850ce.setIcon(div_icon_87382297cd078ea90642bbf7ba94294c);
+        
+    
+            var circle_marker_2e16bb39416ec21c974f87c18d76a00e = L.circleMarker(
+                [-33.44233886943802, -70.71955299050127],
+                {"bubblingMouseEvents": true, "color": "#c11989ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c11989ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_5994cb85ccee41be5533686ed4e385ff = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_c86469a8a9a09efac33b2a49561f4bbc = $(`<div id="html_c86469a8a9a09efac33b2a49561f4bbc" style="width: 100.0%; height: 100.0%;">         <b>Escuela Jaime Gomez Garcia</b><br>         Votos: 298         </div>`)[0];
+                popup_5994cb85ccee41be5533686ed4e385ff.setContent(html_c86469a8a9a09efac33b2a49561f4bbc);
+            
+        
+
+        circle_marker_2e16bb39416ec21c974f87c18d76a00e.bindPopup(popup_5994cb85ccee41be5533686ed4e385ff)
+        ;
+
+        
+    
+    
+            var marker_510455803195891af15fcb673adae065 = L.marker(
+                [-33.44233886943802, -70.71955299050127],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_883c0f55417ceab06a21dfcf8bab64ef = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                298\n            \u003c/div\u003e\n            "});
+            marker_510455803195891af15fcb673adae065.setIcon(div_icon_883c0f55417ceab06a21dfcf8bab64ef);
+        
+    
+            var marker_7030e9c739f0bdd7edb9e0e82f1d48bd = L.marker(
+                [-33.44188886943802, -70.71955299050127],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_00b3d0b33d01cf98fbfb0c970bc456bd = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Jaime Gomez Garcia\n            \u003c/div\u003e\n            "});
+            marker_7030e9c739f0bdd7edb9e0e82f1d48bd.setIcon(div_icon_00b3d0b33d01cf98fbfb0c970bc456bd);
+        
+    
+            var circle_marker_dc3cae78848c3932586eff9b914ebc04 = L.circleMarker(
+                [-33.44046237639244, -70.73634950399553],
+                {"bubblingMouseEvents": true, "color": "#ea76a8ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#ea76a8ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_31f71f47ff7789253d41e0696b2b65fd = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_5e91d9f095a6fac56e2a5b0f3903706a = $(`<div id="html_5e91d9f095a6fac56e2a5b0f3903706a" style="width: 100.0%; height: 100.0%;">         <b>Escuela Mariscal de Ayacucho</b><br>         Votos: 242         </div>`)[0];
+                popup_31f71f47ff7789253d41e0696b2b65fd.setContent(html_5e91d9f095a6fac56e2a5b0f3903706a);
+            
+        
+
+        circle_marker_dc3cae78848c3932586eff9b914ebc04.bindPopup(popup_31f71f47ff7789253d41e0696b2b65fd)
+        ;
+
+        
+    
+    
+            var marker_fe48d4c99f83a71de02fd44a6084c985 = L.marker(
+                [-33.44046237639244, -70.73634950399553],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_1c02b1f12deb5c5799acc4cae79ac98e = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                242\n            \u003c/div\u003e\n            "});
+            marker_fe48d4c99f83a71de02fd44a6084c985.setIcon(div_icon_1c02b1f12deb5c5799acc4cae79ac98e);
+        
+    
+            var marker_7f4ebac62d07b501c107060265c4d9de = L.marker(
+                [-33.44001237639244, -70.73634950399553],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_bfb41b7c12e6d4c7deba6be44d1d11a1 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Mariscal de Ayacucho\n            \u003c/div\u003e\n            "});
+            marker_7f4ebac62d07b501c107060265c4d9de.setIcon(div_icon_bfb41b7c12e6d4c7deba6be44d1d11a1);
+        
+    
+            var circle_marker_832b26a2cb30493300164cf1af6a86af = L.circleMarker(
+                [-33.4445248171765, -70.71428158865413],
+                {"bubblingMouseEvents": true, "color": "#fdd1d4ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fdd1d4ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_5a5dccaff7c285d0870e2467648cd9b2 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_cfb78edf755e48dfca1e76ad1b42074d = $(`<div id="html_cfb78edf755e48dfca1e76ad1b42074d" style="width: 100.0%; height: 100.0%;">         <b>Escuela N°389 Republica de Estados Unidos</b><br>         Votos: 162         </div>`)[0];
+                popup_5a5dccaff7c285d0870e2467648cd9b2.setContent(html_cfb78edf755e48dfca1e76ad1b42074d);
+            
+        
+
+        circle_marker_832b26a2cb30493300164cf1af6a86af.bindPopup(popup_5a5dccaff7c285d0870e2467648cd9b2)
+        ;
+
+        
+    
+    
+            var marker_10e3078805be6443130aa61da177a183 = L.marker(
+                [-33.4445248171765, -70.71428158865413],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_0a2c33d5f3e61ef84f87cd3c153a8a0d = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                162\n            \u003c/div\u003e\n            "});
+            marker_10e3078805be6443130aa61da177a183.setIcon(div_icon_0a2c33d5f3e61ef84f87cd3c153a8a0d);
+        
+    
+            var marker_80de44ec23d01818b152f6e16014a45e = L.marker(
+                [-33.4440748171765, -70.71428158865413],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_4be55f890345a026d90fbc25fce89ff8 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela N\u00b0389 Republica de Estados Unidos\n            \u003c/div\u003e\n            "});
+            marker_80de44ec23d01818b152f6e16014a45e.setIcon(div_icon_4be55f890345a026d90fbc25fce89ff8);
+        
+    
+            var circle_marker_7a42c80fa867cf4cc356d0f3089b5be4 = L.circleMarker(
+                [-33.45100238821129, -70.7362033328304],
+                {"bubblingMouseEvents": true, "color": "#d64598ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d64598ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_14172dd9c524ef82e144c67f82c508ce = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_efb50dc01c32c62114bc7bd9644f1bad = $(`<div id="html_efb50dc01c32c62114bc7bd9644f1bad" style="width: 100.0%; height: 100.0%;">         <b>Escuela Poeta Vicente Huidobro</b><br>         Votos: 270         </div>`)[0];
+                popup_14172dd9c524ef82e144c67f82c508ce.setContent(html_efb50dc01c32c62114bc7bd9644f1bad);
+            
+        
+
+        circle_marker_7a42c80fa867cf4cc356d0f3089b5be4.bindPopup(popup_14172dd9c524ef82e144c67f82c508ce)
+        ;
+
+        
+    
+    
+            var marker_0812862cf064cf1a1eeba10342938d0b = L.marker(
+                [-33.45100238821129, -70.7362033328304],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_b517e631438599303272dc83e0f7e55c = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                270\n            \u003c/div\u003e\n            "});
+            marker_0812862cf064cf1a1eeba10342938d0b.setIcon(div_icon_b517e631438599303272dc83e0f7e55c);
+        
+    
+            var marker_811799012b517362894b69c286ce300f = L.marker(
+                [-33.45055238821129, -70.7362033328304],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_d2ec5b8f6fe7649525ff7efbea1cf883 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Poeta Vicente Huidobro\n            \u003c/div\u003e\n            "});
+            marker_811799012b517362894b69c286ce300f.setIcon(div_icon_d2ec5b8f6fe7649525ff7efbea1cf883);
+        
+    
+            var circle_marker_b884c59687450a898d1e52a9ca8411ed = L.circleMarker(
+                [-33.44699543160735, -70.72663394632472],
+                {"bubblingMouseEvents": true, "color": "#d94c9aff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#d94c9aff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_7429a3978b1be97e51677928ad7d6140 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_ad54edf08be40e7cc70c04a8f229bdc0 = $(`<div id="html_ad54edf08be40e7cc70c04a8f229bdc0" style="width: 100.0%; height: 100.0%;">         <b>Escuela Profesora Gladys Valenzuela</b><br>         Votos: 266         </div>`)[0];
+                popup_7429a3978b1be97e51677928ad7d6140.setContent(html_ad54edf08be40e7cc70c04a8f229bdc0);
+            
+        
+
+        circle_marker_b884c59687450a898d1e52a9ca8411ed.bindPopup(popup_7429a3978b1be97e51677928ad7d6140)
+        ;
+
+        
+    
+    
+            var marker_a04dbc2b4e199db23a45dfa5c5ce93ab = L.marker(
+                [-33.44699543160735, -70.72663394632472],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_e810a5c90f853edd503437da289e49aa = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                266\n            \u003c/div\u003e\n            "});
+            marker_a04dbc2b4e199db23a45dfa5c5ce93ab.setIcon(div_icon_e810a5c90f853edd503437da289e49aa);
+        
+    
+            var marker_a9a581beef13e4a974ef12b72b9e4aae = L.marker(
+                [-33.44654543160735, -70.72663394632472],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_1009d5e640545bdcfbca498e4502f868 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Profesora Gladys Valenzuela\n            \u003c/div\u003e\n            "});
+            marker_a9a581beef13e4a974ef12b72b9e4aae.setIcon(div_icon_1009d5e640545bdcfbca498e4502f868);
+        
+    
+            var circle_marker_ceed8565cab6826b4fcbf497beb9a164 = L.circleMarker(
+                [-33.44424136883557, -70.73778938865414],
+                {"bubblingMouseEvents": true, "color": "#7a0177ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#7a0177ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_c3beeab94e635e90b3a14a198d4f07a3 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_0e7322152faef2f385ce475bced5025d = $(`<div id="html_0e7322152faef2f385ce475bced5025d" style="width: 100.0%; height: 100.0%;">         <b>Escuela Sor Teresa de Los Andes</b><br>         Votos: 369         </div>`)[0];
+                popup_c3beeab94e635e90b3a14a198d4f07a3.setContent(html_0e7322152faef2f385ce475bced5025d);
+            
+        
+
+        circle_marker_ceed8565cab6826b4fcbf497beb9a164.bindPopup(popup_c3beeab94e635e90b3a14a198d4f07a3)
+        ;
+
+        
+    
+    
+            var marker_dfcc8b7bb2ee91d42ddbc580e8a581f0 = L.marker(
+                [-33.44424136883557, -70.73778938865414],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_2cff6146c0a0ec975699c570cf881d4f = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                369\n            \u003c/div\u003e\n            "});
+            marker_dfcc8b7bb2ee91d42ddbc580e8a581f0.setIcon(div_icon_2cff6146c0a0ec975699c570cf881d4f);
+        
+    
+            var marker_8e18d473e53b5d0c1d8fe4716959072b = L.marker(
+                [-33.44379136883557, -70.73778938865414],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_90289573113bd4f7a3220fd959ea0833 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Escuela Sor Teresa de Los Andes\n            \u003c/div\u003e\n            "});
+            marker_8e18d473e53b5d0c1d8fe4716959072b.setIcon(div_icon_90289573113bd4f7a3220fd959ea0833);
+        
+    
+            var circle_marker_c10dce403510fac5076f1a9061e25003 = L.circleMarker(
+                [-33.4547743938362, -70.71489740399493],
+                {"bubblingMouseEvents": true, "color": "#e365a2ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e365a2ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_498da13e369163e6a047efdb4a95e252 = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_f0a6e5a33d826beb5421726b160e1698 = $(`<div id="html_f0a6e5a33d826beb5421726b160e1698" style="width: 100.0%; height: 100.0%;">         <b>Liceo Poeta Pablo Neruda</b><br>         Votos: 252         </div>`)[0];
+                popup_498da13e369163e6a047efdb4a95e252.setContent(html_f0a6e5a33d826beb5421726b160e1698);
+            
+        
+
+        circle_marker_c10dce403510fac5076f1a9061e25003.bindPopup(popup_498da13e369163e6a047efdb4a95e252)
+        ;
+
+        
+    
+    
+            var marker_8a450118e081bee28f85340fdc9e7142 = L.marker(
+                [-33.4547743938362, -70.71489740399493],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_836a6ee10b624041621bac953a87178a = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                252\n            \u003c/div\u003e\n            "});
+            marker_8a450118e081bee28f85340fdc9e7142.setIcon(div_icon_836a6ee10b624041621bac953a87178a);
+        
+    
+            var marker_1b3dab2e05bc5a42fdcebf15736c1cda = L.marker(
+                [-33.4543243938362, -70.71489740399493],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_f5d7d0c47dd57c3479c00abe60585921 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Liceo Poeta Pablo Neruda\n            \u003c/div\u003e\n            "});
+            marker_1b3dab2e05bc5a42fdcebf15736c1cda.setIcon(div_icon_f5d7d0c47dd57c3479c00abe60585921);
+        
+    
+            var circle_marker_4ae5935914b9918f61d8f6c5bad201ed = L.circleMarker(
+                [-33.45080958105951, -70.71399373467749],
+                {"bubblingMouseEvents": true, "color": "#fba6b9ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#fba6b9ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 17, "stroke": true, "weight": 3}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+        var popup_84dd5b8e58d0204f0c26fb73b7ee21dc = L.popup({"maxWidth": "100%"});
+
+        
+            
+                var html_230d3b3fc82d1005b09e52597c2366b6 = $(`<div id="html_230d3b3fc82d1005b09e52597c2366b6" style="width: 100.0%; height: 100.0%;">         <b>Liceo Teniente Dagoberto Godoy N°3</b><br>         Votos: 211         </div>`)[0];
+                popup_84dd5b8e58d0204f0c26fb73b7ee21dc.setContent(html_230d3b3fc82d1005b09e52597c2366b6);
+            
+        
+
+        circle_marker_4ae5935914b9918f61d8f6c5bad201ed.bindPopup(popup_84dd5b8e58d0204f0c26fb73b7ee21dc)
+        ;
+
+        
+    
+    
+            var marker_aafe3b7de84503f4f99282d6937b5847 = L.marker(
+                [-33.45080958105951, -70.71399373467749],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_b98303af9a37e1be2a4ad9eb4d1793aa = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:12px;\n                font-weight:bold;\n                color:#4a0000;\n                text-align:center;\n                transform:translate(-50%, -50%);\n            \"\u003e\n                211\n            \u003c/div\u003e\n            "});
+            marker_aafe3b7de84503f4f99282d6937b5847.setIcon(div_icon_b98303af9a37e1be2a4ad9eb4d1793aa);
+        
+    
+            var marker_0065897303a72a0a3b9700f9c861decb = L.marker(
+                [-33.45035958105951, -70.71399373467749],
+                {}
+            ).addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+    
+            var div_icon_72e8771c832259fba13abc3b50b23cf8 = L.divIcon({"className": "empty", "html": "\n            \u003cdiv style=\"\n                font-size:10px;\n                font-weight:bold;\n                color:#222222;\n                text-align:center;\n                white-space:nowrap;\n                background-color:rgba(255,255,255,0.75);\n                padding:2px 4px;\n                border-radius:4px;\n                transform:translate(-50%, -100%);\n            \"\u003e\n                Liceo Teniente Dagoberto Godoy N\u00b03\n            \u003c/div\u003e\n            "});
+            marker_0065897303a72a0a3b9700f9c861decb.setIcon(div_icon_72e8771c832259fba13abc3b50b23cf8);
+        
+    
+            tile_layer_5f6fd3a820f30b9639d0141799de0b06.addTo(map_121fdfaaf14b863b25832ffc5d7e4d30);
+        
+</script>
+</html>
